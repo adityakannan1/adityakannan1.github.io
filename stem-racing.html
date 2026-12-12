@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STEM Racing | Aditya Kannan</title>
+<meta name="description" content="Designing our STEM Racing car's aerodynamics with CFD.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="in"><a class="me" href="index.html">Aditya Kannan</a><a href="vex.html">VEX Robotics</a><a href="research.html">Research</a><a href="beach-robot.html">Beach Robot</a><a href="stem-racing.html" class="here">STEM Racing</a></div></nav>
+<div class="wrap">
+
+<h1>STEM Racing, Maze Runners</h1>
+<p class="meta">Lead CAD designer. I run our CFD and manage manufacturing. Professional Class, 2026–27 season.</p>
+
+<p>In STEM Racing you design a small CO&#8322;-powered car, about 22 cm long and at least 50 g, that races 20 m down a track in around a second. I designed the car in CAD, ran the CFD, and handle the 3D printing and CNC machining.</p>
+
+<figure><img src="stem-cad.jpg" alt="CAD render of the final car"><figcaption>The final car in CAD.</figcaption></figure>
+
+<h2>Where the drag was</h2>
+<p>When I broke the first design's drag down by part, the body was only about 12% of it. The wheels were 73%. So instead of shaping the body more, I focused on the air hitting the wheels.</p>
+
+<h2>How the car changed</h2>
+<h3>What didn't work</h3>
+<p>I tried five versions of a shield in front of the front tires. The best one cut the tire's drag a lot, but the shield added even more drag of its own. Endplates and axle covers made the car worse too.</p>
+<h3>What did</h3>
+<p>Raising the sidepods to 27 mm in front of the rear tires cut 20 mN. A gentler ramp up to the CO&#8322; cartridge and a shorter wheelbase helped a little more. A front wing that pushes air outward around the front tires cut 17 mN on one computer but only about 3 on the other, so I made a rule to only keep changes that hold up on both. Together these took the car from 416 to 383 mN.</p>
+<figure><img src="stem-ideas.jpg" alt="Chart of every idea tested and its change in drag"><figcaption>Every idea we tested and how it changed the drag. Green was kept, grey helped but was replaced, red made it worse.</figcaption></figure>
+
+<figure><img src="stem-waterfall.jpg" alt="Drag waterfall from the first design to the final car"><figcaption>Drag from the first design to the final car, step by step.</figcaption></figure>
+<figure><img src="stem-parts.jpg" alt="Drag of each part for the first design, our best design and the final car"><figcaption>Drag by part for the first design, our best design with our own wheels, and the final car.</figcaption></figure>
+
+<h2>Manufacturing</h2>
+<p>I print test bodies and check them in a wind tunnel before we pay for CNC. The real body is machined by an outside shop from the official foam block, tilted 2.5&#176; so the block's pre-drilled hole becomes the cartridge chamber. The wings, halo and helmet are printed in carbon fiber nylon because it's light and stiff.</p>
+<figure><img src="stem-print.jpg" alt="Side view of a 3D-printed test model of the car"><figcaption>One of my 3D-printed test models.</figcaption></figure>
+<figure><img src="stem-block.jpg" alt="The body inside the foam block in its machining position" style="max-width:min(100%,520px)"><figcaption>The body inside the foam block, in the position it gets machined.</figcaption></figure>
+
+<h2>Looking back</h2>
+<p>Breaking the drag down by part was the most useful thing I did. The biggest lesson was to lock down the rules and which parts we'd buy before doing the aero work, since those two decisions undid most of the drag we'd saved.</p>
+
+<footer>Aditya Kannan, 2026</footer>
+</div>
+</body>
+</html>

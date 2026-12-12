@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VEX Robotics | Aditya Kannan</title>
+<meta name="description" content="How I designed and built VEX team 4610W's robot this season.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="in"><a class="me" href="index.html">Aditya Kannan</a><a href="vex.html" class="here">VEX Robotics</a><a href="research.html">Research</a><a href="beach-robot.html">Beach Robot</a><a href="stem-racing.html">STEM Racing</a></div></nav>
+<div class="wrap">
+
+<h1>VEX Robotics, Team 4610W</h1>
+<p class="meta">Captain. I CAD the whole robot in Fusion 360 and built the drivebase, cascade lift and claw. 2026–27 season.</p>
+
+<figure><img src="vex-state.jpg" alt="4610W and alliance partner 7405M with the Tournament Champion and Design Award trophies"><figcaption>Our robot (left) and our alliance partner 7405M after winning Tournament Champion and the Design Award, December 2026.</figcaption></figure>
+
+<p>In December we won Tournament Champion and the Design Award at a statewide competition, and we're currently ranked first in New Jersey. Earlier this season we won the Build Award at the Highlander Summit Signature Event. Last season we qualified for the World Championship.</p>
+
+<h2>The problem</h2>
+<p>This year's game is about stacking pins and cups on goals, and pieces higher up the stack are worth more. So most of the robot is built around the lift. The rules cap the robot at 50 inches tall and 88 W of total motor power. The power limit ended up being the hardest constraint all season.</p>
+
+<div class="row">
+<figure><img src="vex-cad-iso.jpg" alt="CAD of the robot, isometric view"><figcaption>Robot CAD.</figcaption></figure>
+<figure><img src="vex-cad-side.jpg" alt="CAD of the robot from another angle"><figcaption>Robot CAD from another angle.</figcaption></figure>
+</div>
+
+<h2>How the lift changed</h2>
+
+<h3>Picking a lift (May)</h3>
+<p>We compared four kinds of lifts. A cascade, which is a set of C-channels that slide inside each other and get pulled up by a string, scored best because it's fast and light. Strength was its weak spot, and that ended up mattering a lot.</p>
+<div class="scroll"><table>
+<tr><th>Criterion (weight)</th><th>Double reverse 4-bar</th><th>Cascade</th><th>Scissor</th><th>4-bar</th></tr>
+<tr><td>Speed (x5)</td><td>3</td><td><b>5</b></td><td>4</td><td>2</td></tr>
+<tr><td>Weight (x4)</td><td>2</td><td>4</td><td><b>5</b></td><td>3</td></tr>
+<tr><td>Rotational friction (x2)</td><td>2</td><td><b>5</b></td><td>2</td><td>3</td></tr>
+<tr><td>Strength (x4)</td><td><b>5</b></td><td>3</td><td>2</td><td>3</td></tr>
+<tr><td><b>Total</b></td><td>47</td><td><b>63</b></td><td>52</td><td>40</td></tr>
+</table></div>
+<p>We used Kevlar string because it doesn't stretch, so the lift stops at the same height every time.</p>
+<div class="row">
+<figure><img class="page" src="nb-216.jpg" alt="Notebook page 216: pros and cons of lift types"><figcaption>Notebook page 216: pros and cons of each lift.</figcaption></figure>
+<figure><img class="page" src="nb-219.jpg" alt="Notebook page 219: decision matrices for lift type and power"><figcaption>Notebook page 219: decision matrices for the lift type and its motors.</figcaption></figure>
+</div>
+
+<h3>First build (June)</h3>
+<p>Each stage is a C-channel with spacers along the inside so the next stage slides with very little friction, and pulleys on the outside carry the string up from stage to stage. I put both lift motors right above the drivebase to keep the weight low and geared them 48:36 for speed.</p>
+<div class="row">
+<figure><img class="page" src="nb-223.jpg" alt="Notebook page 223: CAD of the lift"><figcaption>Notebook page 223: CAD of the lift.</figcaption></figure>
+<figure><img class="page" src="nb-229.jpg" alt="Notebook page 229: building the cascade"><figcaption>Notebook page 229: building the C-channels.</figcaption></figure>
+</div>
+
+<h3>Not enough power (summer)</h3>
+<p>The lift only had 22 W, and that wasn't enough to raise a full load quickly. First we tried a ratchet so the lift could borrow power from the intake motor, but it added too much friction, weight and complexity. Then we tried rubber bands. They helped the lift go up, but then it wouldn't come all the way back down.</p>
+<figure><img class="page" src="nb-320.jpg" alt="Notebook page 320: building the ratchet" style="max-width:min(100%,300px)"><figcaption>Notebook page 320: building the ratchet.</figcaption></figure>
+
+<h3>Speedway (September)</h3>
+<p>At the Speedway Signature Event the lift was too weak under load and jammed in several matches. When we went back through the matches we also found that the intake was using 33 W of our 88 W, and we had only used it twice all event. We finished 45th out of 97.</p>
+
+<h3>Rebuild before Highlander (September)</h3>
+<p>We had a week until Highlander. We took the intake off, moved that power and weight to the parts that were actually scoring, and used preloads for autonomous. The robot got a lot lighter and faster. At Highlander we went 6–2, made the quarterfinals, and won the Build Award.</p>
+<figure><img src="vex-award.jpg" alt="The rebuilt robot next to the Highlander Build Award" style="max-width:min(100%,480px)"><figcaption>The rebuilt robot with the Build Award at Highlander.</figcaption></figure>
+
+<h3>Chain drive (December)</h3>
+<p>The string could only pull the lift up. Gravity had to bring it down, which is why the rubber bands caused problems. A teammate asked how an elevator works, and that got me thinking about a continuous loop. I replaced the string with a chain and sprocket loop, so the motors drive the lift both up and down and it fully retracts every time. We made the change right before the statewide event where we won Tournament Champion and the Design Award.</p>
+
+<h2>Engineering notebook</h2>
+<p>Our notebook is 840 pages and covers every mechanism from brainstorming to testing. I designed and built what's in it and helped put together all of the pages.</p>
+<ul>
+<li>Drivetrain: pages 49–138</li>
+<li>Lift: pages 212–324</li>
+<li>Color sort (detecting pin color, went from 70% to 100% accurate): pages 393–411</li>
+<li>Toggle blocker: pages 419–428</li>
+<li>Competition reflections: pages 813–816</li>
+</ul>
+<p><a href="4610W_Engineering_Notebook.pdf" target="_blank" rel="noopener">Open the full notebook (PDF)</a></p>
+
+<h2>Looking back</h2>
+<p>We picked the cascade using a matrix that didn't weigh power enough. A lot of the season after that was spent working around the 22 W limit, first with the ratchet, then rubber bands, and finally the chain. Next time I would start from the power budget and pick mechanisms to fit it. Speedway also showed me that matches find problems bench testing doesn't.</p>
+
+<footer>Aditya Kannan, 2026</footer>
+</div>
+</body>
+</html>

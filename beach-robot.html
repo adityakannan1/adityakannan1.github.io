@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beach Cleanup Robot | Aditya Kannan</title>
+<meta name="description" content="An autonomous robot for picking up litter on the beach.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="in"><a class="me" href="index.html">Aditya Kannan</a><a href="vex.html">VEX Robotics</a><a href="research.html">Research</a><a href="beach-robot.html" class="here">Beach Robot</a><a href="stem-racing.html">STEM Racing</a></div></nav>
+<div class="wrap">
+
+<h1>Beach cleanup robot</h1>
+<p class="meta">Personal project, started October 2026. The mechanical build is done. I'm finishing the electronics and software, then testing it on sand at Sandy Hook.</p>
+
+<figure><img src="beach-lowered.jpg" alt="The beach cleanup robot with its pickup lowered in front of the tracks"><figcaption>The robot with its pickup lowered in front of the tracks.</figcaption></figure>
+
+<p>A robot that drives on sand, finds litter with a camera, and picks it up. It runs on a tracked chassis since wheels dig into sand. The pickup is a spinning drum with flexible paddles that flicks trash into a bin, and the bin's floor is slotted so sand falls back out. A Raspberry Pi 4 runs a small object detection model on the camera feed and drives everything else. I designed it in Fusion 360 and printed the 20 custom parts in PETG on my Bambu Lab X2D.</p>
+
+<figure><img src="cad-robot.jpg" alt="CAD of the full beach cleanup robot with labeled parts"><figcaption>The full robot in CAD. Orange parts are 3D printed and grey is the tank chassis.</figcaption></figure>
+
+<h2>How the design changed</h2>
+
+<h3>Simpler electronics</h3>
+<p>My first parts list had a Raspberry Pi 5, a stereo depth camera, a 360&#176; LiDAR and a separate motor controller. I cut it down to one Pi 4, one wide angle camera and three ultrasonic sensors. The beach is mostly flat and the camera sits at a fixed height and angle, so it can tell how far away something is from where it shows up in the image.</p>
+<figure><img src="cad-layout.jpg" alt="Top view CAD showing where the electronics go"><figcaption>Where the electronics go: sensors on the front bracket, the Pi and drivers on the lift base, and the battery and E-stop in a box at the back.</figcaption></figure>
+
+<h3>A four-bar lift for the pickup</h3>
+<p>At first the pickup was bolted to the front of the chassis, but that locked the front tracks so the suspension couldn't move. I put the pickup on two four-bar linkages instead, an idea I took from VEX. It lowers in front of the tracks to grab something and folds up over the robot while driving, and the bin stays level the whole way.</p>
+<div class="row">
+<figure><img src="cad-lift.jpg" alt="Side view CAD of the lift stowed and lowered"><figcaption>The lift path in CAD. Solid is stowed for driving, faded blue is lowered.</figcaption></figure>
+<figure><img src="beach-side.jpg" alt="Side view of the built robot with the pickup lowered"><figcaption>The built robot with the pickup lowered.</figcaption></figure>
+</div>
+
+<h3>The lift base cracked</h3>
+<p>One of the servo towers on the lift base split at the screws, because the plastic ended less than a millimeter past the screw holes. Instead of patching it, I redesigned the part with ribs and a thicker wall around each servo, which made the tower about 6 times stiffer.</p>
+<figure><img src="cad-liftbase-v2.jpg" alt="CAD comparison of the old and new lift base"><figcaption>The lift base tower. Grey is the version that cracked, orange is the redesign.</figcaption></figure>
+
+<h2>What's next</h2>
+<figure><img src="beach-front.jpg" alt="Front of the robot showing the drum, bin, camera and ultrasonic sensors" style="max-width:min(100%,480px)"><figcaption>The front of the robot: the drum and its motor, the bin, and the camera and ultrasonic sensors.</figcaption></figure>
+<p>I'm finishing the wiring and software, then taking it to Sandy Hook to see how far the treads sink and how much trash actually ends up in the bin. Later I want to use what I learned in my camera and LiDAR research on it. I'll update this page after the beach test.</p>
+<p>The main thing I'd do differently is measure real parts before modeling them. A few of my reprints came from guessing dimensions instead of measuring.</p>
+
+<footer>Aditya Kannan, 2026</footer>
+</div>
+</body>
+</html>

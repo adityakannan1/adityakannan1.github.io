@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera and LiDAR Research | Aditya Kannan</title>
+<meta name="description" content="GAPS: deciding how much to trust the camera versus the LiDAR for each part of a detected 3D box.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><div class="in"><a class="me" href="index.html">Aditya Kannan</a><a href="vex.html">VEX Robotics</a><a href="research.html" class="here">Research</a><a href="beach-robot.html">Beach Robot</a><a href="stem-racing.html">STEM Racing</a></div></nav>
+<div class="wrap">
+
+<h1>Camera and LiDAR research (GAPS)</h1>
+<p class="meta">July to October 2026, with my mentor Dr. Samuel Lefcourt through the Indigo Research program. Paper submitted to the Convergence journal in November 2026.</p>
+
+<p>In 2024, a car using a hands-free driver-assistance system hit two cars stopped in its lane in Philadelphia at about 72 mph. Its system took a car in the next lane for the car in front of it and didn't pick out the stopped car until it was 15 m away. At highway speed a car needs around 100 m to react and stop, so it has to locate objects accurately from far away. Current detectors are a lot worse at that. LoGoNet, one of the best published camera and LiDAR detectors, scores 84.9 on cars overall but only 44.3 on cars more than 40 m away.</p>
+
+<h2>Finding the problem</h2>
+<p>I wrote scripts that went through the validation results of several detectors looking for patterns in what they got wrong. The pattern was that far-away objects get very few LiDAR points. LiDAR measures distance with laser beams, and the beams spread apart as they travel. At 40 m, neighboring beams are 28 cm apart vertically and 13 cm apart side to side, while one camera pixel covers about 5.6 cm. So a distant car only gets hit by a handful of points, but the camera still sees it clearly.</p>
+<figure><img src="fig-sensors.png" alt="LiDAR beam spacing compared with camera pixel size on a car 40 m away"><figcaption>How LiDAR beams and camera pixels land on a car 40 m away.</figcaption></figure>
+<p>My first several attempts tried to add points, for example by generating extra points with AI. None of them worked. What worked was going the other way and relying on the LiDAR less when its beams are spread out.</p>
+
+<h2>Which sensor to trust, and for what</h2>
+<p>A 3D box has a vertical position, a height, a sideways position, and a footprint size. I measured how often the camera is closer to the truth than LoGoNet for each of those at different distances. Up close, LiDAR wins on everything. Past 40 m, the camera is better at vertical position and height, but not at footprint size, since the camera can't see how long a car is.</p>
+<figure><img src="fig-camera-vs-lidar.png" alt="Chart of how often the camera is closer than LiDAR, by box part and distance"><figcaption>Above the dashed line, the camera is closer to the truth more often than the LiDAR.</figcaption></figure>
+
+<h2>GAPS</h2>
+<p>GAPS runs after LoGoNet. For each part of each box, it decides how far to move LoGoNet's value toward what the camera sees. The camera gets more weight when the LiDAR beams are far apart compared to the size of the object, and less when the camera disagrees with the LiDAR by more than the beam spacing can explain. The distance always comes from the LiDAR. The whole thing has 132 learned numbers.</p>
+<figure><img src="fig-method.png" alt="Diagram of how GAPS works"></figure>
+<p>To train it fairly, I split the training data in half by drive and trained a detector on each half, so GAPS learned from mistakes the detectors made on data they hadn't seen. Then I ran the final model on the validation set once.</p>
+
+<h2>Results</h2>
+<p>On the KITTI validation set, GAPS improved LoGoNet on every class, and the biggest change was on cars more than 40 m away. With GAPS it scored higher than every published method we compared it to on cars, pedestrians and cyclists. It adds 22 ms per frame.</p>
+<div class="scroll"><table>
+<tr><th></th><th>Cars</th><th>Pedestrians</th><th>Cyclists</th><th>Cars past 40 m</th></tr>
+<tr><td>LoGoNet</td><td>84.9</td><td>63.7</td><td>75.3</td><td>44.3</td></tr>
+<tr><td>LoGoNet + GAPS</td><td><b>86.1</b></td><td><b>67.9</b></td><td><b>77.7</b></td><td><b>52.0</b></td></tr>
+</table></div>
+<p style="font-size:.88rem;color:#666">Average precision, moderate difficulty.</p>
+
+<h2>One example</h2>
+<figure><img src="fig-example.png" alt="Example car 47 m away with the error of each box part"></figure>
+<p>For this car 47 m away, the camera gets the sideways position almost exactly right (0.8 cm off, compared to 18.9 cm for LoGoNet), and LoGoNet gets the footprint almost exactly right (0.1% off, compared to 19.5% for the camera). One weight for the whole box can't use both. With a weight for each part, the box's overlap with the truth goes from 0.73 to 0.78.</p>
+
+<h2>Limits and next steps</h2>
+<p>GAPS corrects LoGoNet's output after the fact and needs a separate camera detector, which adds 13% to the runtime. It can only fix objects LoGoNet already found, and I've only tested it on one dataset. The next step is to build GAPS into LoGoNet so the two learn together, but that means retraining LoGoNet from scratch, which takes more than 100 GPU-hours. I trained everything on rented GPUs, so that's beyond what I can afford right now. I'd also like to use this on my beach cleanup robot.</p>
+
+<footer>Aditya Kannan, 2026</footer>
+</div>
+</body>
+</html>
